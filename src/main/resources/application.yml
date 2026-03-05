@@ -1,0 +1,29 @@
+#jdbc??
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/yanfa10
+    username: root
+    password: hou2004814714
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+#mybatis??
+mybatis:
+  mapper-locations: classpath:/mapper/*.xml
+  type-aliases-package: cn.xhm.pojo
+  configuration:
+    map-underscore-to-camel-case: true
+#log??
+logging:
+  level:
+    cn.xhm.mapper: debug
+
+# SpringDoc/Swagger 配置
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html

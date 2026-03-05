@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.xhm.mapper.OrderMapper">
+
+    <select id="findAll" resultType="Order">
+        select `order`.*,user.username username from `order` join user on order.user_id=user.id
+    </select>
+
+
+    <resultMap id="BaseResultMap" type="cn.xhm.pojo.Order">
+            <id property="id" column="id" />
+            <result property="orderNo" column="order_no" />
+            <result property="userId" column="user_id" />
+            <result property="totalAmount" column="total_amount" />
+            <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,order_no,user_id,total_amount,create_time
+    </sql>
+</mapper>

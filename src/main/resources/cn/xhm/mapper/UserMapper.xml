@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.xhm.mapper.UserMapper">
+    <cache></cache>
+
+    <resultMap id="BaseResultMap" type="cn.xhm.pojo.User">
+            <id property="id" column="id" />
+            <result property="username" column="username" />
+            <result property="phone" column="phone" />
+            <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,username,phone,create_time
+    </sql>
+
+
+<!--    List<User> findLike(User user);-->
+    <select id="findLike" resultType="User">
+        select * from user
+        <where>
+            <if test="username != null">
+                username like concat('%',#{username},'%')
+            </if>
+            <if test="phone != null">
+                and phone like concat('%',#{phone},'%')
+            </if>
+        </where>
+    </select>
+
+    <select id="findLike2" resultType="User">
+        select * from user
+        where 1=1
+        <choose>
+            <when test="username!=null">
+                and username like concat('%',#{username},'%')
+            </when>
+            <when test="phone!=null">
+                and phone like concat('%',#{phone},'%')
+            </when>
+            <otherwise>
+                and create_time &lt; now()
+            </otherwise>
+        </choose>
+    </select>
+
+<!--    int update1(@Param("list") User user);-->
+    <update id="update1">
+        update user
+        <set>
+            <if test="username!=null">
+                username=#{username},
+            </if>
+            <if test="phone!=null">
+                phone=#{phone},
+            </if>
+        </set>
+        where id=#{id}
+    </update>
+
+<!--    int insert1(@Param("list") List<User> userList);-->
+    <insert id="insert1">
+        insert into user (username,phone,create_time) values
+        <foreach collection="list" item="obj" separator=",">
+            (#{obj.username},#{obj.phone},now())
+        </foreach>
+    </insert>
+
+<!--    int selectByPhoneInt(@Param("list") List<String> phoneList);-->
+    <select id="selectByPhoneInt" resultType="User">
+        select * from user where phone in
+        <foreach collection="list" item="obj" open="(" close=")" separator=",">
+            #{obj}
+        </foreach>
+    </select>
+
+
+</mapper>
